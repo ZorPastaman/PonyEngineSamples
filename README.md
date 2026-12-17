@@ -8,10 +8,30 @@ Every sample is a CMake preset.
 
 ## Prerequisites
 
-- CMake 3.31;
-- Ninja generator;
+- CMake 4.5;
 - C\++ 23 compiler;
 - Platform SDKs.
+
+## Host and Target platoform requirements:
+
+- CHAR_BIT == 8
+- sizeof(float) == 4
+- std::numeric_limits<float>::is_iec559 == true
+- sizeof(double) == 8
+- std::numeric_limits<double>::is_iec559 == true
+
+## Supported platforms
+
+List of supported platforms out of the box:
+
+| Platform \ Compiler | MSVC   |
+|:--------------------|:------:|
+| Windows             | ✓      |
+
+Tested versions:
+
+- Windows 11 26H2, WindowsSDK 10.0.26100.0
+- MSVC 14.52
 
 ## How to use
 
@@ -77,27 +97,16 @@ If you use Visual Studio, it will do all the required preparations automatically
 
 ### Build types
 
-| Build type  | CMake build type | Engine optimization | Game optimization | Engine log level | Game log level | Engine log stacktrace level | Game log stacktrace level | Make groups |
-|:------------|:-----------------|:--------------------|:------------------|:-----------------|:---------------|:----------------------------|:--------------------------|:-----------:|
-| Debug       | Debug            | Debug               | Debug             | Debug            | Debug          | Error                       | Error                     | &check;     |
-| Development | Debug            | Release             | Debug             | Info             | Debug          | Fatal                       | Error                     | &check;     |
-| Optimized   | Debug            | Release             | Release           | Info             | Info           | Fatal                       | Fatal                     | &check;     |
-| Release     | RelWithDebInfo   | Release             | Release           | Warning          | Info           | Fatal                       | Fatal                     | -           |
-| Shipping    | Release          | Release             | Release           | Error            | Error          | Fatal                       | Fatal                     | -           |
+| Build type  | Debug   | Sybmols | Optimized | Engine log level | Game log level | Engine log stacktrace level | Game log stacktrace level | Make groups |
+|:------------|:--------|:--------|:----------|:-----------------|:---------------|:----------------------------|:--------------------------|:-----------:|
+| Debug       | &check; | &check; | -         | Debug            | Debug          | Error                       | Error                     | &check;     |
+| Optimized   | &check; | &check; | &check;   | Info             | Info           | Fatal                       | Fatal                     | &check;     |
+| Release     | -       | &check; | &check;   | Warning          | Info           | Fatal                       | Fatal                     | -           |
+| Shipping    | -       | -       | &check;   | Error            | Error          | Fatal                       | Fatal                     | -           |
 
 ## How it works
 
 The root [CMakeLists.txt](CMakeLists.txt) and [Presets](CMakePresets.json) run builds this way.
-
-First, the global params are set. The tricky part here is `import std;` which was added in C\++ 23 and used by Pony Engine.
-`std` module must be built first. For that `set(CMAKE_CXX_MODULE_STD ON)` must be set before a first project. But it's still experimental in CMake.
-To activate it you must use `set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "0e5b6991-d74f-4b3d-a41c-cf096e0b2508")`. The actual uuid depends on your CMake version.
-To get a correct value, go to `https://github.com/Kitware/CMake/blob/<CMakeVersion>/Help/dev/experimental.rst`. Don't forget to change the version in the link for your CMake version.
-If needed, change the uuid used in the repo to a correct value.
-
-Also, the intersting part is this. CMake builds std module and applies compiler flags to it on a first project. That's why compiler flags must be set globally before it.
-The toolchains do it for any preset. But as you may see among build types there are those where engine and optimizations are different.
-To support that, the toolchains provide functions to clear flags (it's called after a first project immediately) and to set flags to targets individually.
 
 Pony Engine provides some tools that must be built for a host platform. Mainly, they are used to build game resources.
 But because CMake doesn't allow to mix builds for two different target platforms, the tools are built via ExternalProject inside a sample build.
@@ -124,3 +133,7 @@ It applies flags to built targets, creates DLL groups if requested and links the
 | [Resource](Resource)       | Shows how to use the resource module.                                                  |
 
 The samples don't cover all the functions of the engine. Please, refer to the engine documentation for more.
+
+## License
+
+This repo is licensed under the [MIT License](LICENSE.md).

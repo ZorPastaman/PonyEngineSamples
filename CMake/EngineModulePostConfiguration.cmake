@@ -2,16 +2,13 @@ function(pony_apply_flags target engine_target)
 	if(${engine_target})
 		set(log_level ${PONY_ENGINE_LOG_LEVEL})
 		set(stacktrace_level ${PONY_ENGINE_LOG_STACKTRACE_LEVEL})
-		set(optimization ${PONY_ENGINE_OPTIMIZATION})
 	else()
 		set(log_level ${PONY_GAME_LOG_LEVEL})
 		set(stacktrace_level ${PONY_GAME_LOG_STACKTRACE_LEVEL})
-		set(optimization ${PONY_GAME_OPTIMIZATION})
 	endif()
 
 	if(TARGET ${target})
 		pony_set_log_defines(${target} ${log_level} ${stacktrace_level})
-		pony_set_build_options(${target} ${optimization})
 	endif()
 endfunction()
 
@@ -35,12 +32,14 @@ if(NOT TARGET PonyEngine.Application.Impl)
 endif()
 
 set(PONY_LOG_MODULES "")
-set(PONY_BASE_MODULES "")
+set(PONY_TIME_MODULES "")
+set(PONY_JOB_MODULES "")
+set(PONY_FILE_MODULES "")
 set(PONY_RESOURCE_MODULES "")
+set(PONY_DISPLAY_MODULES "")
 set(PONY_RENDER_MODULES "")
 set(PONY_INPUT_MODULES "")
-set(PONY_LOGIC_MODULES "")
-set(PONY_GAME_MODULES "")
+set(PONY_WORLD_MODULES "")
 
 pony_apply_flags(PonyEngine.Core TRUE)
 
@@ -57,14 +56,16 @@ pony_add_to_module_list(PonyEngine.Log.WinDebug.Impl PONY_LOG_MODULES)
 
 pony_apply_flags(PonyEngine.Time TRUE)
 pony_apply_flags(PonyEngine.Time.Impl TRUE)
-pony_add_to_module_list(PonyEngine.Time.Impl PONY_BASE_MODULES)
+pony_add_to_module_list(PonyEngine.Time.Impl PONY_TIME_MODULES)
+
 pony_apply_flags(PonyEngine.Job TRUE)
 pony_apply_flags(PonyEngine.Job.Impl TRUE)
-pony_add_to_module_list(PonyEngine.Job.Impl PONY_BASE_MODULES)
+pony_add_to_module_list(PonyEngine.Job.Impl PONY_JOB_MODULES)
 
 pony_apply_flags(PonyEngine.File TRUE)
 pony_apply_flags(PonyEngine.File.Impl TRUE)
-pony_add_to_module_list(PonyEngine.File.Impl PONY_RESOURCE_MODULES)
+pony_add_to_module_list(PonyEngine.File.Impl PONY_FILE_MODULES)
+
 pony_apply_flags(PonyEngine.Resource TRUE)
 pony_apply_flags(PonyEngine.Resource.Ext TRUE)
 pony_apply_flags(PonyEngine.Resource.Impl TRUE)
@@ -82,6 +83,10 @@ pony_add_to_module_list(PonyEngine.Resource.World.Meta.Impl PONY_RESOURCE_MODULE
 pony_apply_flags(PonyEngine.Resource.World.Hierarchy.Impl TRUE)
 pony_add_to_module_list(PonyEngine.Resource.World.Hierarchy.Impl PONY_RESOURCE_MODULES)
 
+pony_apply_flags(PonyEngine.Display TRUE)
+pony_apply_flags(PonyEngine.Display.Impl TRUE)
+pony_add_to_module_list(PonyEngine.Display.Impl PONY_DISPLAY_MODULES)
+
 pony_apply_flags(PonyEngine.WinInput TRUE)
 pony_apply_flags(PonyEngine.WinInput.Impl TRUE)
 pony_add_to_module_list(PonyEngine.WinInput.Impl PONY_INPUT_MODULES)
@@ -98,20 +103,16 @@ pony_add_to_module_list(PonyEngine.RawInput.XInput.Impl PONY_INPUT_MODULES)
 
 pony_apply_flags(PonyEngine.World TRUE)
 pony_apply_flags(PonyEngine.World.Impl TRUE)
-pony_add_to_module_list(PonyEngine.World.Impl PONY_LOGIC_MODULES)
+pony_add_to_module_list(PonyEngine.World.Impl PONY_WORLD_MODULES)
 pony_apply_flags(PonyEngine.World.Meta TRUE)
 pony_apply_flags(PonyEngine.World.Meta.Impl TRUE)
-pony_add_to_module_list(PonyEngine.World.Meta.Impl PONY_LOGIC_MODULES)
+pony_add_to_module_list(PonyEngine.World.Meta.Impl PONY_WORLD_MODULES)
 pony_apply_flags(PonyEngine.World.Hierarchy TRUE)
 pony_apply_flags(PonyEngine.World.Hierarchy.Impl TRUE)
-pony_add_to_module_list(PonyEngine.World.Hierarchy.Impl PONY_LOGIC_MODULES)
+pony_add_to_module_list(PonyEngine.World.Hierarchy.Impl PONY_WORLD_MODULES)
 
 pony_apply_flags(PonyEngine.Application TRUE)
 pony_apply_flags(PonyEngine.Application.Impl TRUE)
-
-if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
-	include("CMake/EngineModulePostConfigurationWindows.cmake")
-endif()
 
 if(PONY_ENGINE_ADD_SAMPLE)
 	message(VERBOSE "Adding sample")
@@ -123,28 +124,31 @@ pony_add_to_module_list(Sample PONY_GAME_MODULES)
 
 set(PONY_INSTALL_TARGETS PonyEngine.Application.Impl)
 if(PONY_MAKE_GROUPS)
-	message(VERBOSE "Making application module groups")
 	pony_manage_module_group(PONY_LOG_MODULES PonyModule.Log TRUE PONY_INSTALL_TARGETS)
-	pony_manage_module_group(PONY_BASE_MODULES PonyModule.Base TRUE PONY_INSTALL_TARGETS)
-	pony_manage_module_group(PONY_RESOURCE_MODULES PonyModule.Resource TRUE PONY_INSTALL_TARGETS)
-	pony_manage_module_group(PONY_RENDER_MODULES PonyModule.Render TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_TIME_MODULES PonyModule.Time TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_JOB_MODULES PonyModule.Job TRUE PONY_INSTALL_TARGETS)
 	pony_manage_module_group(PONY_INPUT_MODULES PonyModule.Input TRUE PONY_INSTALL_TARGETS)
-	pony_manage_module_group(PONY_LOGIC_MODULES PonyModule.Logic TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_DISPLAY_MODULES PonyModule.Display TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_RENDER_MODULES PonyModule.Render TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_FILE_MODULES PonyModule.File TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_RESOURCE_MODULES PonyModule.Resource TRUE PONY_INSTALL_TARGETS)
+	pony_manage_module_group(PONY_WORLD_MODULES PonyModule.World TRUE PONY_INSTALL_TARGETS)
 	pony_manage_module_group(PONY_GAME_MODULES PonyModule.Game FALSE PONY_INSTALL_TARGETS)
 else()
-	message(VERBOSE "Adding application modules")
 	pony_add_application_modules(
 		${PONY_LOG_MODULES}
-		${PONY_BASE_MODULES}
-		${PONY_RESOURCE_MODULES}
-		${PONY_RENDER_MODULES}
+		${PONY_TIME_MODULES}
+		${PONY_JOB_MODULES}
 		${PONY_INPUT_MODULES}
-		${PONY_LOGIC_MODULES}
+		${PONY_DISPLAY_MODULES}
+		${PONY_RENDER_MODULES}
+		${PONY_FILE_MODULES}
+		${PONY_RESOURCE_MODULES}
+		${PONY_WORLD_MODULES}
 		${PONY_GAME_MODULES}
 	)
 endif()
 
-message(VERBOSE "Installing")
 install(TARGETS ${PONY_INSTALL_TARGETS}
 	RUNTIME DESTINATION .
 	LIBRARY DESTINATION .

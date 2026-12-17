@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.31)
+cmake_minimum_required (VERSION 4.5)
 message(STATUS "Configuring Pony Engine sample")
 
 include(FetchContent)
@@ -7,7 +7,6 @@ include(ExternalProject)
 # Initializing project
 set(PONY_PROJECT_VERSION "${PONY_PROJECT_VERSION_MAJOR}.${PONY_PROJECT_VERSION_MINOR}.${PONY_PROJECT_VERSION_PATCH}.${PONY_PROJECT_VERSION_TWEAK}")
 project("PonyEngineSample" VERSION ${PONY_PROJECT_VERSION} LANGUAGES CXX)
-include("CMake/PrepareMainProject.cmake")
 
 # Configuring Pomy Emgine
 set(PONY_BUILD_MODE "Runtime")

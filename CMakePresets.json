@@ -14,8 +14,6 @@
 				"CMAKE_CXX_STANDARD": "23",
 				"CMAKE_CXX_STANDARD_REQUIRED": true,
 				"CMAKE_CXX_EXTENSIONS": false,
-				"CMAKE_CXX_MODULE_STD": true,
-				"CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "0e5b6991-d74f-4b3d-a41c-cf096e0b2508",
 				"PONY_TOOLS_INSTALL_DIR": "${sourceDir}/Install/Tools",
 				"PONY_TOOLS_TOOLCHAIN_WINDOWS": "${sourceDir}/CMake/Toolchains/Windows-MSVC.cmake",
 				"PONY_COMPANY_NAME": "PonyEngine",
@@ -79,9 +77,7 @@
 			"inherits": "Base",
 			"hidden": true,
 			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug",
-				"PONY_GAME_OPTIMIZATION": "Debug",
-				"PONY_ENGINE_OPTIMIZATION": "Debug",
+				"CMAKE_BUILD_TYPE": "PONY_DEBUG",
 				"PONY_GAME_LOG_LEVEL": "Debug",
 				"PONY_ENGINE_LOG_LEVEL": "Debug",
 				"PONY_GAME_LOG_STACKTRACE_LEVEL": "Error",
@@ -90,28 +86,11 @@
 			}
 		},
 		{
-			"name": "Development",
-			"inherits": "Base",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug",
-				"PONY_GAME_OPTIMIZATION": "Debug",
-				"PONY_ENGINE_OPTIMIZATION": "Release",
-				"PONY_GAME_LOG_LEVEL": "Debug",
-				"PONY_ENGINE_LOG_LEVEL": "Info",
-				"PONY_GAME_LOG_STACKTRACE_LEVEL": "Error",
-				"PONY_ENGINE_LOG_STACKTRACE_LEVEL": "Fatal",
-				"PONY_MAKE_GROUPS": true
-			}
-		},
-		{
 			"name": "Optimized",
 			"inherits": "Base",
 			"hidden": true,
 			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug",
-				"PONY_GAME_OPTIMIZATION": "Release",
-				"PONY_ENGINE_OPTIMIZATION": "Release",
+				"CMAKE_BUILD_TYPE": "PONY_OPTIMIZED",
 				"PONY_GAME_LOG_LEVEL": "Info",
 				"PONY_ENGINE_LOG_LEVEL": "Info",
 				"PONY_GAME_LOG_STACKTRACE_LEVEL": "Fatal",
@@ -124,9 +103,7 @@
 			"inherits": "Base",
 			"hidden": true,
 			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "RelWithDebInfo",
-				"PONY_GAME_OPTIMIZATION": "Release",
-				"PONY_ENGINE_OPTIMIZATION": "Release",
+				"CMAKE_BUILD_TYPE": "PONY_RELEASE",
 				"PONY_GAME_LOG_LEVEL": "Info",
 				"PONY_ENGINE_LOG_LEVEL": "Warning",
 				"PONY_GAME_LOG_STACKTRACE_LEVEL": "Fatal",
@@ -139,9 +116,7 @@
 			"inherits": "Base",
 			"hidden": true,
 			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Release",
-				"PONY_GAME_OPTIMIZATION": "Release",
-				"PONY_ENGINE_OPTIMIZATION": "Release",
+				"CMAKE_BUILD_TYPE": "PONY_SHIPPING",
 				"PONY_GAME_LOG_LEVEL": "Error",
 				"PONY_ENGINE_LOG_LEVEL": "Error",
 				"PONY_GAME_LOG_STACKTRACE_LEVEL": "Fatal",
@@ -226,11 +201,6 @@
 			"hidden": true
 		},
 		{
-			"name": "Windows-Console-MSVC-Development",
-			"inherits": [ "Development", "Windows-Console-MSVC" ],
-			"hidden": true
-		},
-		{
 			"name": "Windows-Console-MSVC-Optimized",
 			"inherits": [ "Optimized", "Windows-Console-MSVC" ],
 			"hidden": true
@@ -248,14 +218,6 @@
 		{
 			"name": "Windows-GUI-MSVC-Debug",
 			"inherits": [ "Debug", "Windows-GUI-MSVC" ],
-			"hidden": true,
-			"cacheVariables": {
-				"PONY_ENGINE_APPLICATION_CREATE_CONSOLE": true
-			}
-		},
-		{
-			"name": "Windows-GUI-MSVC-Development",
-			"inherits": [ "Development", "Windows-GUI-MSVC" ],
 			"hidden": true,
 			"cacheVariables": {
 				"PONY_ENGINE_APPLICATION_CREATE_CONSOLE": true
@@ -298,11 +260,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "Module" ]
 		},
 		{
-			"name": "Module-Windows-Console-MSVC-Development",
-			"displayName": "Module: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Module" ]
-		},
-		{
 			"name": "Module-Windows-Console-MSVC-Optimized",
 			"displayName": "Module: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "Module" ]
@@ -328,11 +285,6 @@
 			"name": "Tickable-Windows-Console-MSVC-Debug",
 			"displayName": "Tickable: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "Tickable" ]
-		},
-		{
-			"name": "Tickable-Windows-Console-MSVC-Development",
-			"displayName": "Tickable: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Tickable" ]
 		},
 		{
 			"name": "Tickable-Windows-Console-MSVC-Optimized",
@@ -362,11 +314,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "Interface" ]
 		},
 		{
-			"name": "Interface-Windows-Console-MSVC-Development",
-			"displayName": "Interface: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Interface" ]
-		},
-		{
 			"name": "Interface-Windows-Console-MSVC-Optimized",
 			"displayName": "Interface: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "Interface" ]
@@ -392,11 +339,6 @@
 			"name": "Buffer-Windows-Console-MSVC-Debug",
 			"displayName": "Buffer: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "Buffer" ]
-		},
-		{
-			"name": "Buffer-Windows-Console-MSVC-Development",
-			"displayName": "Buffer: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Buffer" ]
 		},
 		{
 			"name": "Buffer-Windows-Console-MSVC-Optimized",
@@ -426,11 +368,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "Thread" ]
 		},
 		{
-			"name": "Thread-Windows-Console-MSVC-Development",
-			"displayName": "Thread: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Thread" ]
-		},
-		{
 			"name": "Thread-Windows-Console-MSVC-Optimized",
 			"displayName": "Thread: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "Thread" ]
@@ -456,11 +393,6 @@
 			"name": "Flow-Windows-Console-MSVC-Debug",
 			"displayName": "Flow: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "Flow" ]
-		},
-		{
-			"name": "Flow-Windows-Console-MSVC-Development",
-			"displayName": "Flow: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Flow" ]
 		},
 		{
 			"name": "Flow-Windows-Console-MSVC-Optimized",
@@ -490,11 +422,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "Time" ]
 		},
 		{
-			"name": "Time-Windows-Console-MSVC-Development",
-			"displayName": "Time: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Time" ]
-		},
-		{
 			"name": "Time-Windows-Console-MSVC-Optimized",
 			"displayName": "Time: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "Time" ]
@@ -520,11 +447,6 @@
 			"name": "Log-Windows-Console-MSVC-Debug",
 			"displayName": "Log: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "Log" ]
-		},
-		{
-			"name": "Log-Windows-Console-MSVC-Development",
-			"displayName": "Log: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Log" ]
 		},
 		{
 			"name": "Log-Windows-Console-MSVC-Optimized",
@@ -554,11 +476,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "Logger" ]
 		},
 		{
-			"name": "Logger-Windows-Console-MSVC-Development",
-			"displayName": "Logger: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Logger" ]
-		},
-		{
 			"name": "Logger-Windows-Console-MSVC-Optimized",
 			"displayName": "Logger: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "Logger" ]
@@ -584,11 +501,6 @@
 			"name": "Job-Windows-Console-MSVC-Debug",
 			"displayName": "Job: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "Job" ]
-		},
-		{
-			"name": "Job-Windows-Console-MSVC-Development",
-			"displayName": "Job: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "Job" ]
 		},
 		{
 			"name": "Job-Windows-Console-MSVC-Optimized",
@@ -618,11 +530,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "WorldComponent" ]
 		},
 		{
-			"name": "WorldComponent-Windows-Console-MSVC-Development",
-			"displayName": "WorldComponent: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "WorldComponent" ]
-		},
-		{
 			"name": "WorldComponent-Windows-Console-MSVC-Optimized",
 			"displayName": "WorldComponent: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "WorldComponent" ]
@@ -648,11 +555,6 @@
 			"name": "WorldObject-Windows-Console-MSVC-Debug",
 			"displayName": "WorldObject: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "WorldObject" ]
-		},
-		{
-			"name": "WorldObject-Windows-Console-MSVC-Development",
-			"displayName": "WorldObject: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "WorldObject" ]
 		},
 		{
 			"name": "WorldObject-Windows-Console-MSVC-Optimized",
@@ -682,11 +584,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "WorldQuery" ]
 		},
 		{
-			"name": "WorldQuery-Windows-Console-MSVC-Development",
-			"displayName": "WorldQuery: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "WorldQuery" ]
-		},
-		{
 			"name": "WorldQuery-Windows-Console-MSVC-Optimized",
 			"displayName": "WorldQuery: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "WorldQuery" ]
@@ -712,11 +609,6 @@
 			"name": "FileRead-Windows-Console-MSVC-Debug",
 			"displayName": "FileRead: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "FileRead" ]
-		},
-		{
-			"name": "FileRead-Windows-Console-MSVC-Development",
-			"displayName": "FileRead: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "FileRead" ]
 		},
 		{
 			"name": "FileRead-Windows-Console-MSVC-Optimized",
@@ -746,11 +638,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "FileWrite" ]
 		},
 		{
-			"name": "FileWrite-Windows-Console-MSVC-Development",
-			"displayName": "FileWrite: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "FileWrite" ]
-		},
-		{
 			"name": "FileWrite-Windows-Console-MSVC-Optimized",
 			"displayName": "FileWrite: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "FileWrite" ]
@@ -776,11 +663,6 @@
 			"name": "ResourceMain-Windows-Console-MSVC-Debug",
 			"displayName": "ResourceMain: Windows Console MSVC - Debug",
 			"inherits": [ "Windows-Console-MSVC-Debug", "ResourceMain" ]
-		},
-		{
-			"name": "ResourceMain-Windows-Console-MSVC-Development",
-			"displayName": "ResourceMain: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "ResourceMain" ]
 		},
 		{
 			"name": "ResourceMain-Windows-Console-MSVC-Optimized",
@@ -810,11 +692,6 @@
 			"inherits": [ "Windows-Console-MSVC-Debug", "ResourceWorld" ]
 		},
 		{
-			"name": "ResourceWorld-Windows-Console-MSVC-Development",
-			"displayName": "ResourceWorld: Windows Console MSVC - Development",
-			"inherits": [ "Windows-Console-MSVC-Development", "ResourceWorld" ]
-		},
-		{
 			"name": "ResourceWorld-Windows-Console-MSVC-Optimized",
 			"displayName": "ResourceWorld: Windows Console MSVC - Optimized",
 			"inherits": [ "Windows-Console-MSVC-Optimized", "ResourceWorld" ]
@@ -837,11 +714,6 @@
 			"configurePreset": "Module-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "Module-Windows-Console-MSVC-Development",
-			"displayName": "Module: Windows Console MSVC - Development",
-			"configurePreset": "Module-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "Module-Windows-Console-MSVC-Optimized",
 			"displayName": "Module: Windows Console MSVC - Optimized",
 			"configurePreset": "Module-Windows-Console-MSVC-Optimized"
@@ -860,11 +732,6 @@
 			"name": "Tickable-Windows-Console-MSVC-Debug",
 			"displayName": "Tickable: Windows Console MSVC - Debug",
 			"configurePreset": "Tickable-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "Tickable-Windows-Console-MSVC-Development",
-			"displayName": "Tickable: Windows Console MSVC - Development",
-			"configurePreset": "Tickable-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "Tickable-Windows-Console-MSVC-Optimized",
@@ -887,11 +754,6 @@
 			"configurePreset": "Interface-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "Interface-Windows-Console-MSVC-Development",
-			"displayName": "Interface: Windows Console MSVC - Development",
-			"configurePreset": "Interface-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "Interface-Windows-Console-MSVC-Optimized",
 			"displayName": "Interface: Windows Console MSVC - Optimized",
 			"configurePreset": "Interface-Windows-Console-MSVC-Optimized"
@@ -910,11 +772,6 @@
 			"name": "Buffer-Windows-Console-MSVC-Debug",
 			"displayName": "Buffer: Windows Console MSVC - Debug",
 			"configurePreset": "Buffer-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "Buffer-Windows-Console-MSVC-Development",
-			"displayName": "Buffer: Windows Console MSVC - Development",
-			"configurePreset": "Buffer-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "Buffer-Windows-Console-MSVC-Optimized",
@@ -937,11 +794,6 @@
 			"configurePreset": "Thread-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "Thread-Windows-Console-MSVC-Development",
-			"displayName": "Thread: Windows Console MSVC - Development",
-			"configurePreset": "Thread-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "Thread-Windows-Console-MSVC-Optimized",
 			"displayName": "Thread: Windows Console MSVC - Optimized",
 			"configurePreset": "Thread-Windows-Console-MSVC-Optimized"
@@ -960,11 +812,6 @@
 			"name": "Flow-Windows-Console-MSVC-Debug",
 			"displayName": "Flow: Windows Console MSVC - Debug",
 			"configurePreset": "Flow-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "Flow-Windows-Console-MSVC-Development",
-			"displayName": "Flow: Windows Console MSVC - Development",
-			"configurePreset": "Flow-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "Flow-Windows-Console-MSVC-Optimized",
@@ -987,11 +834,6 @@
 			"configurePreset": "Time-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "Time-Windows-Console-MSVC-Development",
-			"displayName": "Time: Windows Console MSVC - Development",
-			"configurePreset": "Time-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "Time-Windows-Console-MSVC-Optimized",
 			"displayName": "Time: Windows Console MSVC - Optimized",
 			"configurePreset": "Time-Windows-Console-MSVC-Optimized"
@@ -1010,11 +852,6 @@
 			"name": "Log-Windows-Console-MSVC-Debug",
 			"displayName": "Log: Windows Console MSVC - Debug",
 			"configurePreset": "Log-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "Log-Windows-Console-MSVC-Development",
-			"displayName": "Log: Windows Console MSVC - Development",
-			"configurePreset": "Log-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "Log-Windows-Console-MSVC-Optimized",
@@ -1037,11 +874,6 @@
 			"configurePreset": "Logger-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "Logger-Windows-Console-MSVC-Development",
-			"displayName": "Logger: Windows Console MSVC - Development",
-			"configurePreset": "Logger-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "Logger-Windows-Console-MSVC-Optimized",
 			"displayName": "Logger: Windows Console MSVC - Optimized",
 			"configurePreset": "Logger-Windows-Console-MSVC-Optimized"
@@ -1060,11 +892,6 @@
 			"name": "Job-Windows-Console-MSVC-Debug",
 			"displayName": "Job: Windows Console MSVC - Debug",
 			"configurePreset": "Job-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "Job-Windows-Console-MSVC-Development",
-			"displayName": "Job: Windows Console MSVC - Development",
-			"configurePreset": "Job-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "Job-Windows-Console-MSVC-Optimized",
@@ -1087,11 +914,6 @@
 			"configurePreset": "WorldComponent-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "WorldComponent-Windows-Console-MSVC-Development",
-			"displayName": "WorldComponent: Windows Console MSVC - Development",
-			"configurePreset": "WorldComponent-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "WorldComponent-Windows-Console-MSVC-Optimized",
 			"displayName": "WorldComponent: Windows Console MSVC - Optimized",
 			"configurePreset": "WorldComponent-Windows-Console-MSVC-Optimized"
@@ -1110,11 +932,6 @@
 			"name": "WorldObject-Windows-Console-MSVC-Debug",
 			"displayName": "WorldObject: Windows Console MSVC - Debug",
 			"configurePreset": "WorldObject-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "WorldObject-Windows-Console-MSVC-Development",
-			"displayName": "WorldObject: Windows Console MSVC - Development",
-			"configurePreset": "WorldObject-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "WorldObject-Windows-Console-MSVC-Optimized",
@@ -1137,11 +954,6 @@
 			"configurePreset": "WorldQuery-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "WorldQuery-Windows-Console-MSVC-Development",
-			"displayName": "WorldQuery: Windows Console MSVC - Development",
-			"configurePreset": "WorldQuery-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "WorldQuery-Windows-Console-MSVC-Optimized",
 			"displayName": "WorldQuery: Windows Console MSVC - Optimized",
 			"configurePreset": "WorldQuery-Windows-Console-MSVC-Optimized"
@@ -1160,11 +972,6 @@
 			"name": "FileRead-Windows-Console-MSVC-Debug",
 			"displayName": "FileRead: Windows Console MSVC - Debug",
 			"configurePreset": "FileRead-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "FileRead-Windows-Console-MSVC-Development",
-			"displayName": "FileRead: Windows Console MSVC - Development",
-			"configurePreset": "FileRead-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "FileRead-Windows-Console-MSVC-Optimized",
@@ -1187,11 +994,6 @@
 			"configurePreset": "FileWrite-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "FileWrite-Windows-Console-MSVC-Development",
-			"displayName": "FileWrite: Windows Console MSVC - Development",
-			"configurePreset": "FileWrite-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "FileWrite-Windows-Console-MSVC-Optimized",
 			"displayName": "FileWrite: Windows Console MSVC - Optimized",
 			"configurePreset": "FileWrite-Windows-Console-MSVC-Optimized"
@@ -1212,11 +1014,6 @@
 			"configurePreset": "ResourceMain-Windows-Console-MSVC-Debug"
 		},
 		{
-			"name": "ResourceMain-Windows-Console-MSVC-Development",
-			"displayName": "ResourceMain: Windows Console MSVC - Development",
-			"configurePreset": "ResourceMain-Windows-Console-MSVC-Development"
-		},
-		{
 			"name": "ResourceMain-Windows-Console-MSVC-Optimized",
 			"displayName": "ResourceMain: Windows Console MSVC - Optimized",
 			"configurePreset": "ResourceMain-Windows-Console-MSVC-Optimized"
@@ -1235,11 +1032,6 @@
 			"name": "ResourceWorld-Windows-Console-MSVC-Debug",
 			"displayName": "ResourceWorld: Windows Console MSVC - Debug",
 			"configurePreset": "ResourceWorld-Windows-Console-MSVC-Debug"
-		},
-		{
-			"name": "ResourceWorld-Windows-Console-MSVC-Development",
-			"displayName": "ResourceWorld: Windows Console MSVC - Development",
-			"configurePreset": "ResourceWorld-Windows-Console-MSVC-Development"
 		},
 		{
 			"name": "ResourceWorld-Windows-Console-MSVC-Optimized",
